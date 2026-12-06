@@ -17,7 +17,7 @@
   }
   function view() {
     const name=location.hash.slice(1);
-    const active=['search','atlas','method'].includes(name)?name:'search';
+    const active=['search','atlas','method','lab','audit','quiz'].includes(name)?name:'search';
     for(const section of document.querySelectorAll('.view')) section.hidden=section.id!==active;
     for(const link of document.querySelectorAll('nav a')) {
       if(link.hash==='#'+active) link.setAttribute('aria-current','page');
@@ -113,7 +113,7 @@
     const link=element('a',label,'ref');link.href=href;
     if(href.startsWith('https:')){link.target='_blank';link.rel='noopener';}
     foot.append(link);
-    card.append(panel,foot,info);
+    card.append(panel,foot,info,window.actionGuide(item));
   }
   const optionsByMaterial=[
     ['干净纸张','paper'],['金属制品','metal'],['玻璃制品','glass'],['硬塑料容器','plastic'],
